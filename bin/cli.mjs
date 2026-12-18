@@ -93,6 +93,16 @@ function installEmbeddedSkill(paths) {
   return true;
 }
 
+function isNewerVersion(latest, current) {
+  const a = String(latest || '0.0.0').split('.').map((n) => parseInt(n, 10) || 0);
+  const b = String(current || '0.0.0').split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) {
+    if ((a[i] || 0) > (b[i] || 0)) return true;
+    if ((a[i] || 0) < (b[i] || 0)) return false;
+  }
+  return false;
+}
+
 function maybeNotifyNewVersion(paths) {
   try {
     const now = Date.now();
@@ -101,7 +111,7 @@ function maybeNotifyNewVersion(paths) {
       cache = JSON.parse(fs.readFileSync(paths.updateCacheFile, 'utf8'));
     }
     if (cache.checkedAt && now - cache.checkedAt < 24 * 60 * 60 * 1000) {
-      if (cache.latestVersion && cache.latestVersion !== PKG.version) {
+      if (cache.latestVersion && isNewerVersion(cache.latestVersion, PKG.version)) {
         console.log(`💡 发现新版本 antigravity-sync v${cache.latestVersion}（当前 v${PKG.version}），运行 antigravity-sync upgrade 一键更新。`);
       }
       return;
@@ -115,7 +125,7 @@ function maybeNotifyNewVersion(paths) {
     }
     fs.mkdirSync(path.dirname(paths.updateCacheFile), { recursive: true });
     fs.writeFileSync(paths.updateCacheFile, JSON.stringify({ checkedAt: now, latestVersion }), 'utf8');
-    if (latestVersion !== PKG.version) {
+    if (isNewerVersion(latestVersion, PKG.version)) {
       console.log(`💡 发现新版本 antigravity-sync v${latestVersion}（当前 v${PKG.version}），运行 antigravity-sync upgrade 一键更新。`);
     }
   } catch {
