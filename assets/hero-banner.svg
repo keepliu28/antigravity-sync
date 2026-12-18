@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#E5DDD0"/>
+    </pattern>
+    <filter id="sticker" x="-5%" y="-5%" width="115%" height="120%">
+      <feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="#18181B"/>
+    </filter>
+    <filter id="sticker-sm" x="-5%" y="-5%" width="115%" height="120%">
+      <feDropShadow dx="4" dy="4" stdDeviation="0" flood-color="#18181B"/>
+    </filter>
+  </defs>
+
+  <!-- Warm paper background -->
+  <rect width="1200" height="540" rx="24" fill="#FAF7F2"/>
+  <rect width="1200" height="540" rx="24" fill="url(#dots)"/>
+  <rect x="8" y="8" width="1184" height="524" rx="20" fill="none" stroke="#18181B" stroke-width="3"/>
+
+  <!-- Top Badge -->
+  <g transform="translate(64, 48)" filter="url(#sticker-sm)">
+    <rect width="268" height="38" rx="19" fill="#FF6B35" stroke="#18181B" stroke-width="2.5"/>
+    <text x="134" y="25" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" letter-spacing="1">ZERO SERVER · PRIVATE BY DEFAULT</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="64" y="152" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="60" font-weight="900" fill="#18181B" letter-spacing="-1.5">antigravity-sync</text>
+  <text x="64" y="196" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="600" fill="#4B5563">Carry your Antigravity Brain across macOS, Windows &amp; Linux in 1 minute.</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(64, 224)">
+    <rect width="146" height="34" rx="10" fill="#FFFDF9" stroke="#18181B" stroke-width="2"/>
+    <text x="73" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#18181B">GEMINI.md</text>
+
+    <rect x="158" width="112" height="34" rx="10" fill="#FFFDF9" stroke="#18181B" stroke-width="2"/>
+    <text x="214" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#18181B">Skills</text>
+
+    <rect x="282" width="142" height="34" rx="10" fill="#FFFDF9" stroke="#18181B" stroke-width="2"/>
+    <text x="353" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#18181B">MCP + Plugins</text>
+
+    <rect x="436" width="176" height="34" rx="10" fill="#DCFCE7" stroke="#18181B" stroke-width="2"/>
+    <text x="524" y="22" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#166534">3-Layer Secret Gate</text>
+  </g>
+
+  <!-- Visual Flow Cards (Bottom Row) -->
+  <!-- Left Card: macOS / Old Machine -->
+  <g transform="translate(64, 304)" filter="url(#sticker)">
+    <rect width="290" height="172" rx="18" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+    <rect width="290" height="36" rx="15" fill="#18181B"/>
+    <circle cx="22" cy="18" r="5" fill="#FF6B35"/>
+    <circle cx="38" cy="18" r="5" fill="#FBBF24"/>
+    <circle cx="54" cy="18" r="5" fill="#10B981"/>
+    <text x="156" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#FAF7F2">macOS / Source</text>
+    <text x="22" y="72" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#18181B">$ antigravity-sync push</text>
+    <text x="22" y="104" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#4B5563">• {{HOME}} &amp; {{WORKSPACE}}</text>
+    <text x="22" y="128" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#4B5563">• Extract MCP secrets</text>
+    <text x="22" y="152" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#DC2626">✕ OAuth / DB / .env blocked</text>
+  </g>
+
+  <!-- Connector Arrow 1 -->
+  <g transform="translate(366, 378)">
+    <line x1="0" y1="12" x2="66" y2="12" stroke="#18181B" stroke-width="4" stroke-dasharray="8 6"/>
+    <polygon points="62,2 82,12 62,22" fill="#FF6B35" stroke="#18181B" stroke-width="2.5"/>
+  </g>
+
+  <!-- Center Card: Private GitHub Brain Capsule -->
+  <g transform="translate(460, 290)" filter="url(#sticker)">
+    <rect width="280" height="196" rx="22" fill="#2563EB" stroke="#18181B" stroke-width="3.5"/>
+    <circle cx="140" cy="64" r="34" fill="#FAF7F2" stroke="#18181B" stroke-width="3"/>
+    <!-- Lock Icon -->
+    <rect x="126" y="60" width="28" height="22" rx="4" fill="#FF6B35" stroke="#18181B" stroke-width="2.5"/>
+    <path d="M132 60 V52 A8 8 0 0 1 148 52 V60" fill="none" stroke="#18181B" stroke-width="3"/>
+    <text x="140" y="128" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF">Your Private Repo</text>
+    <text x="140" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#DBEAFE">my-antigravity-brain</text>
+    <rect x="44" y="166" width="192" height="20" rx="10" fill="#1E40AF"/>
+    <text x="140" y="180" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">100% Owned by You · Git History</text>
+  </g>
+
+  <!-- Connector Arrow 2 -->
+  <g transform="translate(752, 378)">
+    <line x1="0" y1="12" x2="66" y2="12" stroke="#18181B" stroke-width="4" stroke-dasharray="8 6"/>
+    <polygon points="62,2 82,12 62,22" fill="#10B981" stroke="#18181B" stroke-width="2.5"/>
+  </g>
+
+  <!-- Right Card: New Machine (Mac / Win) -->
+  <g transform="translate(846, 304)" filter="url(#sticker)">
+    <rect width="290" height="172" rx="18" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+    <rect width="290" height="36" rx="15" fill="#10B981"/>
+    <text x="145" y="23" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="800" fill="#18181B">New Mac / Windows</text>
+    <text x="22" y="72" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#18181B">$ antigravity-sync pull</text>
+    <text x="22" y="104" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#4B5563">• Auto-backup before write</text>
+    <text x="22" y="128" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#4B5563">• Cross-OS path restore</text>
+    <text x="22" y="152" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700" fill="#166534">✓ 1-click rollback anytime</text>
+  </g>
+</svg>

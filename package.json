@@ -1,0 +1,33 @@
+{
+  "name": "antigravity-sync",
+  "version": "1.0.0",
+  "description": "One-click cloud sync & cross-machine migration for Google Antigravity (GEMINI.md, Skills, MCP, Plugins) via your own private GitHub repo — zero server cost, zero secret leaks.",
+  "type": "module",
+  "bin": {
+    "antigravity-sync": "./bin/cli.mjs",
+    "agy-sync": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node ./bin/cli.mjs doctor"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "agy",
+    "gemini",
+    "sync",
+    "dotfiles",
+    "mcp",
+    "skills",
+    "backup"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/keepliu28/antigravity-sync.git"
+  }
+}

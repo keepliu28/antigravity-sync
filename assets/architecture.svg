@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+  <defs>
+    <filter id="card" x="-5%" y="-5%" width="115%" height="120%">
+      <feDropShadow dx="5" dy="5" stdDeviation="0" flood-color="#18181B"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="500" rx="22" fill="#FAF7F2"/>
+  <rect x="6" y="6" width="1188" height="488" rx="18" fill="none" stroke="#18181B" stroke-width="2.5"/>
+
+  <text x="48" y="54" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="26" font-weight="900" fill="#18181B">3-Layer Security &amp; Dual-Output Architecture</text>
+  <text x="48" y="80" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="15" fill="#4B5563">Whitelist collection · AST path templatization · Mandatory pre-commit secret gate</text>
+
+  <!-- Column 1: Local Antigravity -->
+  <g transform="translate(48, 112)" filter="url(#card)">
+    <rect width="310" height="336" rx="16" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+    <rect width="310" height="42" rx="14" fill="#18181B"/>
+    <text x="155" y="27" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">1. Local Antigravity</text>
+
+    <rect x="18" y="58" width="274" height="74" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="30" y="80" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8">L1 · Brain &amp; Skills (Synced)</text>
+    <text x="30" y="100" font-family="ui-monospace, monospace" font-size="12" fill="#1E3A8A">~/.gemini/GEMINI.md</text>
+    <text x="30" y="118" font-family="ui-monospace, monospace" font-size="12" fill="#1E3A8A">config/skills/ · rules/ · manifests</text>
+
+    <rect x="18" y="146" width="274" height="74" rx="10" fill="#FFF7ED" stroke="#FF6B35" stroke-width="2"/>
+    <text x="30" y="168" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="800" fill="#C2410C">L2 · Machine Configs (Templatized)</text>
+    <text x="30" y="188" font-family="ui-monospace, monospace" font-size="12" fill="#7C2D12">mcp_config.json · config.json</text>
+    <text x="30" y="206" font-family="ui-monospace, monospace" font-size="12" fill="#7C2D12">hooks.json · cli/settings.json</text>
+
+    <rect x="18" y="234" width="274" height="84" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="30" y="256" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="800" fill="#B91C1C">L3 · Strictly Blocked (Never Synced)</text>
+    <text x="30" y="276" font-family="ui-monospace, monospace" font-size="12" fill="#991B1B">✕ oauth_creds.json · *oauth*token*</text>
+    <text x="30" y="294" font-family="ui-monospace, monospace" font-size="12" fill="#991B1B">✕ *.db · .env* · *.pem · &gt;2MB bins</text>
+    <text x="30" y="310" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#7F1D1D">New machines re-login via agy auth</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="366" y1="280" x2="424" y2="280" stroke="#18181B" stroke-width="3.5"/>
+  <polygon points="418,272 436,280 418,288" fill="#18181B"/>
+
+  <!-- Column 2: Gate & Templatizer -->
+  <g transform="translate(442, 112)" filter="url(#card)">
+    <rect width="310" height="336" rx="16" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+    <rect width="310" height="42" rx="14" fill="#FF6B35"/>
+    <text x="155" y="27" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">2. Templatizer + Secret Gate</text>
+
+    <rect x="18" y="62" width="274" height="114" rx="12" fill="#FAF7F2" stroke="#18181B" stroke-width="2"/>
+    <text x="32" y="86" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="800" fill="#18181B">AST Path &amp; Secret Slotter</text>
+    <text x="32" y="110" font-family="ui-monospace, monospace" font-size="12" fill="#374151">/Users/you  →  {{HOME}}</text>
+    <text x="32" y="130" font-family="ui-monospace, monospace" font-size="12" fill="#374151">/Volumes/w  →  {{WORKSPACE}}</text>
+    <text x="32" y="150" font-family="ui-monospace, monospace" font-size="12" fill="#374151">MCP env key →  {{SECRET:MCP_*}}</text>
+    <text x="32" y="168" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#6B7280">Restores valid POSIX / Win32 JSON</text>
+
+    <rect x="18" y="194" width="274" height="122" rx="12" fill="#DCFCE7" stroke="#166534" stroke-width="2"/>
+    <text x="32" y="218" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="800" fill="#166534">Pre-Commit Hard Gate</text>
+    <text x="32" y="242" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#14532D">✓ Regex scan (AIza, ghp_, sk-, PEM)</text>
+    <text x="32" y="264" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#14532D">✓ Shannon entropy secret detection</text>
+    <text x="32" y="286" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#14532D">✓ Enforces Private Repo check</text>
+    <text x="32" y="306" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="800" fill="#166534">Any hit = hard exit(1) abort</text>
+  </g>
+
+  <!-- Split Arrows 2 -> 3 -->
+  <path d="M758 220 C795 220 795 190 830 190" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+  <polygon points="824,182 842,190 824,198" fill="#2563EB"/>
+
+  <path d="M758 340 C795 340 795 370 830 370" fill="none" stroke="#10B981" stroke-width="3.5" stroke-dasharray="7 5"/>
+  <polygon points="824,362 842,370 824,378" fill="#10B981"/>
+
+  <!-- Column 3 Top: Private Brain Repo -->
+  <g transform="translate(848, 112)" filter="url(#card)">
+    <rect width="304" height="156" rx="16" fill="#2563EB" stroke="#18181B" stroke-width="2.5"/>
+    <text x="22" y="38" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="900" fill="#FFFFFF">3A. Your Private Brain Repo</text>
+    <text x="22" y="64" font-family="ui-monospace, monospace" font-size="13" fill="#DBEAFE">antigravity-sync push / pull</text>
+    <text x="22" y="94" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#EFF6FF">• Full personal GEMINI.md + Skills</text>
+    <text x="22" y="116" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#EFF6FF">• Atomic restore + instant rollback</text>
+    <text x="22" y="138" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#EFF6FF">• 1-minute Mac ↔ Windows migration</text>
+  </g>
+
+  <!-- Column 3 Bottom: Public Blueprint -->
+  <g transform="translate(848, 292)" filter="url(#card)">
+    <rect width="304" height="156" rx="16" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+    <text x="22" y="38" font-family="ui-sans-serif, sans-serif" font-size="16" font-weight="900" fill="#065F46">3B. Public Blueprint (Opt-in)</text>
+    <text x="22" y="64" font-family="ui-monospace, monospace" font-size="13" fill="#047857">export-public → clone</text>
+    <text x="22" y="94" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#374151">• Only visibility: public Skills</text>
+    <text x="22" y="116" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#374151">• Strips personal GEMINI.md</text>
+    <text x="22" y="138" font-family="ui-sans-serif, sans-serif" font-size="13" fill="#374151">• Non-destructive community clone</text>
+  </g>
+</svg>
