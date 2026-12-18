@@ -13,6 +13,7 @@ import {
   exportPublicBlueprint,
   clonePublicBlueprint,
 } from '../src/sync.mjs';
+import { runWithBoundedRetry, buildLaunchdPlist } from '../src/scheduler.mjs';
 
 function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -148,4 +149,41 @@ test('end-to-end sandbox: collectSnapshot -> restoreSnapshot -> rollbackLastRest
     fs.rmSync(newHome, { recursive: true, force: true });
     fs.rmSync(repoDir, { recursive: true, force: true });
   }
+});
+
+test('scheduler: skips when offline, stops strictly at 5 retries on failure, and succeeds early', async () => {
+  // 1. Offline -> 0 attempts
+  let calls = 0;
+  const offlineRes = await runWithBoundedRetry(
+    async () => { calls++; return { ok: true }; },
+    { maxRetries: 5, delayMs: 0, checkOnline: async () => false }
+  );
+  assert.equal(offlineRes.skippedOffline, true);
+  assert.equal(offlineRes.attempts, 0);
+  assert.equal(calls, 0);
+
+  // 2. Always fails -> strictly stops at 5 attempts (never loops infinitely)
+  let failCalls = 0;
+  const failRes = await runWithBoundedRetry(
+    async () => { failCalls++; return { ok: false, error: 'network timeout' }; },
+    { maxRetries: 5, delayMs: 0, checkOnline: async () => true }
+  );
+  assert.equal(failRes.ok, false);
+  assert.equal(failRes.attempts, 5);
+  assert.equal(failCalls, 5);
+
+  // 3. Succeeds on 3rd attempt -> stops immediately at 3
+  let okCalls = 0;
+  const okRes = await runWithBoundedRetry(
+    async (attempt) => { okCalls++; return attempt === 3 ? { ok: true } : { ok: false, error: 'transient' }; },
+    { maxRetries: 5, delayMs: 0, checkOnline: async () => true }
+  );
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.attempts, 3);
+  assert.equal(okCalls, 3);
+
+  // 4. Launchd plist contains auto-push and --max-retries 5
+  const plist = buildLaunchdPlist({ nodePath: '/usr/bin/node', cliPath: '/app/cli.mjs', logPath: '/tmp/a.log' });
+  assert.ok(plist.includes('<string>auto-push</string>'));
+  assert.ok(plist.includes('<string>5</string>'));
 });

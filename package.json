@@ -1,6 +1,6 @@
 {
   "name": "antigravity-sync",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "One-click cloud sync & cross-machine migration for Google Antigravity (GEMINI.md, Skills, MCP, Plugins) via your own private GitHub repo — zero server cost, zero secret leaks.",
   "type": "module",
   "bin": {

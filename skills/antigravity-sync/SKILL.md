@@ -18,6 +18,7 @@ description: 一键云同步与跨机迁移 Google Antigravity 个人大脑（GE
 | 「把云端大脑恢复到这台新电脑」 | `antigravity-sync pull` |
 | 「恢复后不太对，帮我回滚」 | `antigravity-sync rollback` |
 | 「把我的公开 Skill 打包分享给别人」 | `antigravity-sync export-public --skills <skill1,skill2>` |
+| 「每周自动同步一次 / 取消每周自动同步」 | `antigravity-sync schedule` / `antigravity-sync schedule --off` |
 | 「检查同步环境 / 升级同步工具」 | `antigravity-sync doctor` / `antigravity-sync upgrade` |
 
 ## 安全红线

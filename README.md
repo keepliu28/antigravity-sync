@@ -78,6 +78,7 @@ antigravity-sync export-public --out ./my-agy-blueprint --skills deep-think
 ## 🩺 Maintenance & Self-Upgrade / 体检与一键升级
 
 ```bash
+antigravity-sync schedule  # Enable weekly online-only auto-sync (stops after max 5 retries)
 antigravity-sync doctor    # Check Node, Git, gh auth, paths & workspace variables
 antigravity-sync status    # Show bound private repo, last push/pull & backup path
 antigravity-sync guide     # Reprint the 5 quick examples anytime

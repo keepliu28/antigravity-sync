@@ -24,6 +24,12 @@ import {
   ensurePrivateRemoteRepo,
   runCmd,
 } from '../src/github.mjs';
+import {
+  DEFAULT_MAX_RETRIES,
+  installWeeklySchedule,
+  runWithBoundedRetry,
+  uninstallWeeklySchedule,
+} from '../src/scheduler.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = path.resolve(__dirname, '..');
@@ -71,7 +77,8 @@ function printGuide() {
   5) 一键导出「脱敏公开蓝图」分享给朋友（只导公开 Skill，自动剥离私人信息）：
      antigravity-sync export-public --out ./my-agy-blueprint --skills deep-think
 
-  📌 随时查看自检与版本更新：
+  📌 随时查看自检、每周自动同步与版本更新：
+     antigravity-sync schedule  # 开启每周联网自动同步（失败最多试错 5 次自动停止）
      antigravity-sync doctor    # 环境自检与一键修复指引
      antigravity-sync upgrade   # 从 GitHub 一键升级到最新版
 `);
@@ -358,11 +365,73 @@ function cmdUpgrade() {
   console.log(`💡 当前目录非 git 克隆安装，请重新运行一键安装命令更新：\n   curl -fsSL https://raw.githubusercontent.com/${UPSTREAM_REPO}/main/install.sh | bash`);
 }
 
-function main() {
+async function cmdAutoPush(paths, flags) {
+  const maxRetries = Math.max(1, Number(flags['max-retries'] || DEFAULT_MAX_RETRIES));
+  const ts = () => new Date().toISOString();
+  const res = await runWithBoundedRetry(
+    async (attempt) => {
+      process.exitCode = 0;
+      console.log(`[${ts()}] 🔄 auto-push 第 ${attempt}/${maxRetries} 次尝试...`);
+      cmdPush(paths, flags);
+      if (process.exitCode && process.exitCode !== 0) {
+        return { ok: false, error: `push exited with code ${process.exitCode}` };
+      }
+      return { ok: true };
+    },
+    {
+      maxRetries,
+      log: (msg) => console.log(`[${ts()}] ${msg}`),
+    }
+  );
+
+  if (res.skippedOffline) {
+    console.log(`[${ts()}] 📡 ${res.error}`);
+    process.exitCode = 0;
+    return;
+  }
+  if (!res.ok) {
+    console.error(`[${ts()}] 🛑 ${res.error}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`[${ts()}] ✅ 每周自动同步完成（共尝试 ${res.attempts}/${res.maxRetries} 次）。`);
+}
+
+function cmdSchedule(paths, flags) {
+  if (flags.off || flags.disable || flags.remove) {
+    const res = uninstallWeeklySchedule({ homeDir: paths.homeDir });
+    console.log(`✅ 已关闭每周自动同步${res.removed ? `（已移除 ${res.removed}）` : ''}。`);
+    return;
+  }
+  const maxRetries = Math.max(1, Number(flags['max-retries'] || DEFAULT_MAX_RETRIES));
+  const hour = flags.hour !== undefined ? Number(flags.hour) : 3;
+  const minute = flags.minute !== undefined ? Number(flags.minute) : 0;
+  const weekday = flags.weekday !== undefined ? Number(flags.weekday) : 0;
+  const cliPath = path.join(PKG_ROOT, 'bin', 'cli.mjs');
+
+  const res = installWeeklySchedule({
+    homeDir: paths.homeDir,
+    nodePath: process.execPath,
+    cliPath,
+    weekday,
+    hour,
+    minute,
+    maxRetries,
+  });
+
+  console.log(`\n⏰ 已配置每周自动同步！`);
+  console.log(`   策略：${res.schedule}`);
+  if (res.plistPath) console.log(`   配置：${res.plistPath}`);
+  if (res.command) console.log(`   命令：${res.command}`);
+  console.log(`   日志：${res.logPath}`);
+  console.log(`   如需关闭：antigravity-sync schedule --off\n`);
+}
+
+async function main() {
   const { cmd, rest, flags } = parseArgs(process.argv.slice(2));
   const paths = resolveRuntimePaths();
 
-  if (cmd !== 'doctor' && cmd !== 'upgrade' && cmd !== 'help' && cmd !== '--help' && cmd !== '-h') {
+  if (cmd !== 'doctor' && cmd !== 'upgrade' && cmd !== 'help' && cmd !== '--help' && cmd !== '-h' && cmd !== 'auto-push') {
     maybeNotifyNewVersion(paths);
   }
 
@@ -372,6 +441,12 @@ function main() {
       break;
     case 'push':
       cmdPush(paths, flags);
+      break;
+    case 'auto-push':
+      await cmdAutoPush(paths, flags);
+      break;
+    case 'schedule':
+      cmdSchedule(paths, flags);
       break;
     case 'pull':
       cmdPull(paths, flags);
